@@ -27,18 +27,18 @@
         "signature": "../assets/Ba.png"
     },
     {
-        "faculty": "Faculty of Engineering",
-        "enrollment": "SPU2026003",
-        "dob": "2001-08-10",
-        "studentName": "Amit Kumar",
-        "fatherName": "Anil Kumar",
-        "motherName": "Geeta Kumar",
-        "course": "B.Tech",
-        "certificateNo": "CERT-2026-003",
-        "issueDate": "15 January 2026",
+        "faculty": "Faculty of Commerce",
+        "enrollment": "81544917512",
+        "dob": "1989-01-22",
+        "studentName": "Krishna Bahadur Pun",
+        "fatherName": "Dil Bahadur Pun",
+        "motherName": "Chamkali Pun",
+        "course": "B.Com",
+        "certificateNo": "CERT-2018-006",
+        "issueDate": "18 July 2021",
         "division": "First Division",
-        "photo": "../assets/placeholder_photo.jpg",
-        "signature": "../assets/placeholder_sign.png"
+        "photo": "../assets/Krishna.jpg",
+        "signature": "../assets/Krishna sign.png"
     },
     {
         "faculty": "Faculty of Pharmacy",
