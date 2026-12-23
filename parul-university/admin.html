@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Parul University Practice Backend</title>
+  <link rel="icon" href="paruluniversity.ac.in-images/favicon.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body class="portal-shell">
+  <header class="portal-header">
+    <div class="container portal-header-inner">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <a href="index.html"><img src="paruluniversity.ac.in-images/PU_Logo_Smaller.png" alt="Parul University" style="height:36px;width:auto;" /></a>
+        <span class="pill pill-gold">Admin Dashboard</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <a href="index.html" class="btn btn-outline-white btn-sm">← Back to Website</a>
+        <button type="button" class="btn btn-gold btn-sm" id="adminLogoutBtn" hidden>Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding:2rem 0 4rem;">
+    <!-- Login View -->
+    <section id="adminLoginView" class="portal-card" style="max-width:460px;margin:2rem auto;">
+      <span class="eyebrow">Backend Admin Access</span>
+      <h1 class="section-title" style="font-size:1.9rem;">Sign in as Admin</h1>
+      <p style="color:var(--pu-muted);margin:0 0 18px;">Manage admissions enquiries, newsletter subscribers, registered students, and live programs.</p>
+      <form id="adminLoginForm" style="display:grid;gap:12px;">
+        <div class="form-group">
+          <label for="aEmail">Admin Email</label>
+          <input id="aEmail" type="email" required value="admin@parul.edu" />
+        </div>
+        <div class="form-group">
+          <label for="aPass">Password</label>
+          <input id="aPass" type="password" required placeholder="Admin@123" />
+        </div>
+        <button type="submit" class="btn btn-indigo">Sign In to Admin Panel</button>
+      </form>
+      <p class="auth-demo-hint" style="margin-top:14px;">
+        Demo Admin Credentials: <code>admin@parul.edu</code> / <code>Admin@123</code>
+      </p>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="adminDashView" hidden>
+      <div class="section-head-row" style="margin-bottom:1.4rem;">
+        <div>
+          <span class="eyebrow">Live SQLite Database</span>
+          <h1 class="section-title" style="font-size:2.1rem;margin-bottom:4px;">Admissions &amp; CMS Control Center</h1>
+          <p class="section-lead" id="adminWelcome"></p>
+        </div>
+        <button type="button" class="btn btn-indigo btn-sm" id="adminRefreshBtn">↻ Refresh Data</button>
+      </div>
+
+      <div class="portal-kpis" id="adminKpis"></div>
+
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab is-active" data-tab="enquiries">Enquiries</button>
+        <button type="button" class="admin-tab" data-tab="programs">Programs</button>
+        <button type="button" class="admin-tab" data-tab="subscribers">Newsletter</button>
+        <button type="button" class="admin-tab" data-tab="students">Students</button>
+        <button type="button" class="admin-tab" data-tab="chats">PU Coach Logs</button>
+      </div>
+
+      <!-- Enquiries Tab -->
+      <div class="portal-card" data-panel="enquiries">
+        <h2 style="margin:0 0 14px;font-size:1.25rem;">Admissions Enquiries &amp; Callback Leads</h2>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>ID</th><th>Lead</th><th>Contact</th><th>Program</th><th>Score / City</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="enquiriesTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Programs Tab -->
+      <div class="portal-card" data-panel="programs" hidden>
+        <h2 style="margin:0 0 14px;font-size:1.25rem;">Add New Program (Live on Homepage)</h2>
+        <form id="addProgramForm" class="form-grid" style="margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--pu-border);">
+          <div class="form-group">
+            <label for="pTitle">Program Title *</label>
+            <input id="pTitle" required placeholder="e.g. M.Tech AI & Data Science" />
+          </div>
+          <div class="form-group">
+            <label for="pFaculty">Faculty *</label>
+            <input id="pFaculty" required placeholder="e.g. Engineering & Technology" />
+          </div>
+          <div class="form-group form-group--full">
+            <label for="pSub">Description / Specializations *</label>
+            <input id="pSub" required placeholder="e.g. Machine Learning, NLP, Computer Vision & Cloud" />
+          </div>
+          <div class="form-group">
+            <label for="pLevel">Level</label>
+            <select id="pLevel">
+              <option>BACHELOR'S</option>
+              <option>MASTER'S</option>
+              <option>DIPLOMA</option>
+              <option>DOCTORAL</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pDuration">Duration</label>
+            <input id="pDuration" value="2 Years" />
+          </div>
+          <div class="form-group">
+            <label for="pEligibility">Eligibility</label>
+            <input id="pEligibility" value="Graduation (55%+)" />
+          </div>
+          <div class="form-group">
+            <label for="pFee">Annual Fee</label>
+            <input id="pFee" value="₹1,65,000" />
+          </div>
+          <div class="form-group form-group--full" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-weight:600;">
+              <input type="checkbox" id="pDemand" checked /> Mark as New &amp; In-Demand
+            </label>
+            <button type="submit" class="btn btn-gold btn-sm">+ Add Program to DB</button>
+          </div>
+        </form>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Title</th><th>Faculty</th><th>Level</th><th>Duration</th><th>Fee</th><th>Action</th></tr>
+            </thead>
+            <tbody id="programsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Subscribers Tab -->
+      <div class="portal-card" data-panel="subscribers" hidden>
+        <h2 style="margin:0 0 14px;font-size:1.25rem;">PU Mirror Newsletter Subscribers</h2>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>Email</th><th>Subscribed At</th><th>Action</th></tr></thead>
+            <tbody id="subscribersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Students Tab -->
+      <div class="portal-card" data-panel="students" hidden>
+        <h2 style="margin:0 0 14px;font-size:1.25rem;">Registered Student Accounts</h2>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Enrollment No</th><th>Name</th><th>Email</th><th>Program</th><th>Joined</th></tr></thead>
+            <tbody id="studentsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Chats Tab -->
+      <div class="portal-card" data-panel="chats" hidden>
+        <h2 style="margin:0 0 14px;font-size:1.25rem;">Recent PU Coach Conversations</h2>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Session</th><th>Sender</th><th>Message</th><th>Time</th></tr></thead>
+            <tbody id="chatsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <script src="admin.js"></script>
+</body>
+</html>

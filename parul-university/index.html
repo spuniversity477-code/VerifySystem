@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parul University — Vadodara, Gujarat (NAAC A++)</title>
+  <link rel="icon" href="paruluniversity.ac.in-images/favicon.webp" />
+  <meta name="description" content="Parul University full-stack practice website aligned with official visual layout, photography, and spacing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ===================== 0. HEADER (Exact 142px 2-bar structure: 62px utility + 80px main) ===================== -->
+  <header class="site-header" id="top">
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <div class="utility-helplines">
+          <a href="tel:18001231104" class="helpline-pill">
+            <span>Admissions</span> <strong>1800-123-1104</strong>
+          </a>
+          <a href="tel:18008899773" class="helpline-pill">
+            <span>Online</span> <strong>1800-889-9773</strong>
+          </a>
+        </div>
+
+        <nav class="utility-links" aria-label="Secondary links">
+          <a href="#outcomes">Careers</a>
+          <a href="#life">Our Campus</a>
+          <a href="#programs">PU Online</a>
+          <a href="admin.html">Admin</a>
+        </nav>
+
+        <div class="utility-actions">
+          <button type="button" class="search-trigger" id="searchToggle" aria-label="Search programs" aria-expanded="false" aria-controls="searchOverlay">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+          </button>
+          <button type="button" class="utility-btn" data-open-dialog="enquiryDialog">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span>Contact Us</span>
+          </button>
+          <button type="button" class="utility-btn utility-btn--login" id="authHeaderBtn" data-open-dialog="loginDialog">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+              <polyline points="10 17 15 12 10 7"></polyline>
+              <line x1="15" y1="12" x2="3" y2="12"></line>
+            </svg>
+            <span id="authHeaderLabel">Student Login</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-overlay" id="searchOverlay" hidden>
+        <form class="search-overlay-form" id="globalSearchForm" role="search">
+          <input type="search" id="globalSearchInput" placeholder="Search programs, e.g. B.Tech, MBA, B.Des..." autocomplete="off" />
+          <button type="submit" class="btn btn-indigo btn-sm">Search</button>
+        </form>
+        <div class="search-results" id="globalSearchResults"></div>
+      </div>
+    </div>
+
+    <div class="main-nav">
+      <div class="container main-nav-inner">
+        <a href="#top" class="brand-wordmark" aria-label="Parul University Home">
+          <img src="paruluniversity.ac.in-images/Group-2.svg" alt="Parul University" class="nav-logo-img" />
+        </a>
+
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links" id="primaryNavLinks"></ul>
+        </nav>
+
+        <div class="nav-cta-group">
+          <button type="button" class="btn btn-gold nav-apply-btn" data-open-dialog="enquiryDialog">Apply Now</button>
+          <button type="button" class="mobile-toggle" id="mobileMenuOpen" aria-label="Open menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <path d="M3 6h18M3 12h18M3 18h18"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mega-panel" id="megaPanel" hidden>
+        <div class="container" id="megaPanelContent"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" hidden>
+    <div class="mobile-drawer-panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <img src="paruluniversity.ac.in-images/Group-2.svg" alt="Parul University" style="height:24px;width:auto;" />
+        <button type="button" class="circle-nav-btn" id="mobileMenuClose" aria-label="Close menu">✕</button>
+      </div>
+      <div class="mobile-drawer-links">
+        <a href="#accreditation">Accreditation &amp; Rankings</a>
+        <a href="#programs">Programs &amp; Courses</a>
+        <a href="#why-pu">Why Parul University</a>
+        <a href="#learn">How You Learn</a>
+        <a href="#mentors">Meet Your Mentors</a>
+        <a href="#outcomes">Placements &amp; Outcomes</a>
+        <a href="#pierc">PIERC Innovation</a>
+        <a href="#research">Research</a>
+        <a href="#life">Life at PU</a>
+        <a href="#global">Global at PU</a>
+        <a href="#scholarships">Scholarships</a>
+        <a href="#insights">Insight Guides</a>
+        <a href="portal.html">Student Portal</a>
+        <a href="admin.html">Admin Dashboard</a>
+      </div>
+      <button type="button" class="btn btn-gold" data-open-dialog="enquiryDialog">Apply Now</button>
+      <button type="button" class="btn btn-indigo" data-open-dialog="loginDialog">Student Login</button>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- ===================== 1. HERO SECTION ===================== -->
+    <section class="hero" aria-label="Featured highlights">
+      <!-- Slide 1: MS Dhoni Brand Ambassador (Exact Live Layout) -->
+      <div class="hero-slide hero-slide--dhoni is-active" data-slide="0">
+        <img src="paruluniversity.ac.in-images/pu-hero-one-banner-top-left-eclipse.svg" alt="" class="hero-top-left-eclipse" aria-hidden="true" />
+        <div class="hero-dhoni-eclipse-holder" aria-hidden="true">
+          <img src="paruluniversity.ac.in-images/pu-hero-slide-one-msd-eclipse-1.svg" alt="" />
+        </div>
+        <div class="hero-dhoni-gate-wrap" aria-hidden="true">
+          <img src="paruluniversity.ac.in-images/pu-main-gate-png-scaled.webp" alt="" />
+        </div>
+
+        <div class="container hero-dhoni-container">
+          <div class="hero-dhoni-copy">
+            <img src="paruluniversity.ac.in-images/yahan-possible-hain.svg" alt="Yahan Possible Hai!" class="hero-slogan-img" />
+            <h1 class="hero-dhoni-title">CHAMPIONS ARE MADE BY CHOICES, NOT CHANCES.</h1>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-gold" data-open-dialog="enquiryDialog">Apply Now</button>
+              <a href="#programs" class="btn btn-white">Explore program</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-dhoni-visual-col">
+          <img src="paruluniversity.ac.in-images/msd-signature.svg" alt="" class="hero-signature" aria-hidden="true" />
+          <img src="paruluniversity.ac.in-images/msd-hero.webp" alt="MS Dhoni in Parul University polo shirt" class="hero-dhoni-img" />
+        </div>
+
+        <div class="hero-dhoni-bottom-line" aria-hidden="true"></div>
+      </div>
+
+      <!-- Slide 2: NAAC A++ Rankings, Stats Strip, 12-Card Showcase Slider & Overlapping Video -->
+      <div class="hero-slide hero-slide--default" data-slide="1">
+        <div class="hero-ecl-rings hero-ecl-rings--tl" aria-hidden="true"></div>
+        <div class="hero-ecl-rings hero-ecl-rings--br" aria-hidden="true"></div>
+
+        <div class="container hero-s2-grid">
+          <div class="hero-s2-left">
+            <div class="hero-news-pill">
+              <span class="hero-news-badge">NEW · 2026</span>
+              <span>Ranked in THE World University Rankings (1601–1800 Band)</span>
+            </div>
+            <h2 class="hero-s2-title">India's youngest NAAC A++ university</h2>
+            <p class="hero-s2-sub">and the career you want starts here.</p>
+            <p class="hero-s2-para">
+              70,000+ students, 290+ programs, and a network of 3,500+ recruiters across 21 faculties in a 250-acre campus city.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-gold" data-open-dialog="enquiryDialog">Apply Now</button>
+              <a href="#programs" class="btn btn-outline-white">Explore program</a>
+            </div>
+
+            <div class="hero-s2-stats">
+              <div><strong>294</strong><span>UG, PG &amp; Doctoral programs</span></div>
+              <div><strong>75+</strong><span>Countries represented</span></div>
+              <div><strong>60 LPA</strong><span>Highest Package | 2026</span></div>
+              <div><strong>3,200+</strong><span>Faculty across 40+ inst.</span></div>
+            </div>
+          </div>
+
+          <div class="hero-s2-right">
+            <div class="hero-showcase-card">
+              <img id="heroShowcaseImg" src="paruluniversity.ac.in-images/P.V.-Sindhu-HERO-SECTION.jpg.jpeg" alt="Parul University convocation and placements highlight" />
+              <div class="hero-showcase-caption">
+                <span id="heroShowcaseLabel">P.V. Sindhu · 10th Convocation</span>
+                <div class="hero-showcase-dots" id="heroShowcaseDots"></div>
+              </div>
+            </div>
+
+            <div class="hero-video-float">
+              <img src="paruluniversity.ac.in-images/parulUniversity.jpg" alt="Watch Parul University campus film" />
+              <button type="button" class="play-overlay-btn" data-open-dialog="videoDialog" aria-label="Watch Campus Film">
+                <span class="play-circle">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"></polygon></svg>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-dhoni-bottom-line" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-controls" aria-label="Hero slide navigation">
+        <button type="button" class="hero-dot is-active" data-hero-dot="0" aria-label="Show slide 1"></button>
+        <button type="button" class="hero-dot" data-hero-dot="1" aria-label="Show slide 2"></button>
+      </div>
+    </section>
+
+    <!-- ===================== 2. ACCREDITATION & RANKINGS (Laurel Vertical Marquee) ===================== -->
+    <section class="accred-section" id="accreditation">
+      <div class="container accred-grid">
+        <div class="accred-left reveal">
+          <h2 class="display-h2">Accreditation.<br /><span class="gradient-text">Rankings. Audit.</span></h2>
+          <p class="accred-p">
+            Independent national and global bodies audit our curriculum, teaching hospitals, research laboratories, and graduate outcomes year after year.
+          </p>
+        </div>
+
+        <div class="accred-marquee-box" aria-label="Accreditations and rankings">
+          <div class="accred-marquee-track" id="accredTrack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. PROGRAM FINDER (#0F0445 + #2D235F Filter Bar) ===================== -->
+    <section class="fyp-section" id="programs">
+      <div class="container">
+        <div class="reveal">
+          <p class="fyp-eyebrow">Find the right program for your future</p>
+          <h2 class="display-h2 display-h2--light"><span style="color:var(--pu-gold);">Explore courses</span> aligned with your career goals.</h2>
+          <p class="fyp-lead">290+ accredited degrees across 21 faculties — NEP-2020 aligned with built-in industry internships.</p>
+        </div>
+
+        <div class="fyp-filters">
+          <span class="fyp-browse-label">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+            BROWSE BY:
+          </span>
+          <select id="facultyFilter" class="fyp-select" aria-label="Filter by faculty"></select>
+          <div class="fyp-search-wrap">
+            <input type="search" id="programSearch" class="fyp-search-input" placeholder="Search e.g. B.Tech, E-MBA, B.Des, Pharma..." aria-label="Search programs" />
+          </div>
+          <span class="filter-count" id="programCount"></span>
+        </div>
+
+        <div class="programs-grid" id="programsGrid"></div>
+
+        <div class="programs-cta-wrap">
+          <button type="button" class="btn btn-gold" id="toggleAllPrograms">View all programs</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. UDAAN SCHOLARSHIP 2027 BANNER ===================== -->
+    <section class="pu-scholarship-section">
+      <div class="container">
+        <div class="udaan-card reveal">
+          <div>
+            <h2>Udaan Scholarship 2027</h2>
+            <p>Merit-based tuition fee waivers covering <strong>up to 100% of tuition fees</strong> for deserving undergraduate and postgraduate PU applicants.</p>
+          </div>
+          <div class="udaan-actions">
+            <span class="udaan-tag">Only for PU students</span>
+            <button type="button" class="btn btn-gold udaan-btn" data-open-dialog="enquiryDialog">
+              <img src="paruluniversity.ac.in-images/receipt_long-1.svg" alt="" width="22" height="24" />
+              <span>Register Now</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. WHY PARUL UNIVERSITY (10-Slide 1-by-1 Showcase) ===================== -->
+    <section class="section" id="why-pu">
+      <div class="container">
+        <div class="reveal" style="margin-bottom:2.75rem;">
+          <span class="eyebrow">EXCELLENCE IN EDUCATION &amp; BEYOND</span>
+          <h2 class="display-h2">Why Parul University? <span class="gradient-text">Ask ten students and you'll get ten different answers.</span></h2>
+        </div>
+
+        <div class="reason-slide-stage" id="reasonStage"></div>
+
+        <div class="reasons-bottom-bar">
+          <span class="reasons-counter" id="reasonCounter">01 / 10</span>
+          <div class="reasons-dots" id="reasonDots"></div>
+          <div style="display:flex;gap:10px;">
+            <button type="button" class="btn btn-outline-indigo btn-sm" id="prevReasonBtn">← Prev</button>
+            <button type="button" class="btn btn-gold btn-sm" id="nextReasonBtn">Next Reason →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 6. HOW YOU LEARN AT PU (Dark #0F0445 Full-Bleed Photo Carousel) ===================== -->
+    <section class="learn-section" id="learn">
+      <div class="container">
+        <div class="section-head-row reveal">
+          <div>
+            <p class="fyp-eyebrow">How you learn at PU ?</p>
+            <h2 class="display-h2 display-h2--light">Education Designed for the <span style="color:var(--pu-gold);">Real World.</span></h2>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button type="button" class="circle-nav-btn circle-nav-btn--dark" data-scroll-target="learnTrack" data-scroll-dir="-1" aria-label="Previous learning card">←</button>
+            <button type="button" class="circle-nav-btn circle-nav-btn--dark" data-scroll-target="learnTrack" data-scroll-dir="1" aria-label="Next learning card">→</button>
+          </div>
+        </div>
+
+        <div class="carousel-track learn-track" id="learnTrack"></div>
+        <div class="progress-controls">
+          <div class="progress-track progress-track--dark"><div class="progress-fill progress-fill--gold" id="learnProgress"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 7. MEET YOUR MENTORS (3 Panels × 6 Real Faculty Cards = 18) ===================== -->
+    <section class="section" id="mentors">
+      <div class="container">
+        <div class="section-head-row reveal">
+          <div>
+            <span class="eyebrow">Meet Your Mentors</span>
+            <h2 class="display-h2">Learn From Those <span class="gradient-text">Who Lead</span> the Field.</h2>
+            <p class="section-lead">Over 3,500 faculty across 40+ institutes — practitioners, researchers, and global scholars.</p>
+          </div>
+          <a href="#programs" class="btn btn-gold">Our Faculties →</a>
+        </div>
+
+        <div class="mentors-layout">
+          <div class="mentor-rail">
+            <div class="mentor-rail-line"><div class="mentor-rail-fill" id="mentorRailFill"></div></div>
+            <div class="mentor-filters" id="mentorFilters">
+              <button type="button" class="mentor-stat-btn is-active" data-mentor-panel="industry" data-rail-pct="33%">
+                <strong>40%</strong>
+                <span>Industry Practitioners</span>
+              </button>
+              <button type="button" class="mentor-stat-btn" data-mentor-panel="phd" data-rail-pct="66%">
+                <strong>35%</strong>
+                <span>Full-time PhDs</span>
+              </button>
+              <button type="button" class="mentor-stat-btn" data-mentor-panel="visiting" data-rail-pct="100%">
+                <strong>25%</strong>
+                <span>Visiting Global Faculty</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="mentors-grid" id="mentorsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 8. OUTCOMES HEADER & OVERLAPPING #5641E0 KPI BOX ===================== -->
+    <section class="outcomes-header-section" id="outcomes">
+      <div class="container">
+        <div class="outcomes-top-grid reveal">
+          <div>
+            <p class="fyp-eyebrow">Outcomes</p>
+            <h2 class="display-h2" style="color:var(--pu-gold);">A recruiter network behind every student.</h2>
+            <p class="fyp-lead" style="max-width:54ch;margin-bottom:26px;">
+              Dedicated career preparation, industry-embedded internships, and annual campus drives connecting graduates to marquee global employers.
+            </p>
+            <button type="button" class="btn btn-gold" id="downloadReportBtn">Download Placement Report</button>
+          </div>
+          <div class="outcomes-tcs-wrap">
+            <img src="paruluniversity.ac.in-images/TCS-253.png" alt="253 Students Placed in TCS" />
+          </div>
+        </div>
+
+        <div class="outcomes-stats-box reveal">
+          <div class="kpi-block"><strong>3,500+</strong><span>Recruiters every year</span></div>
+          <div class="kpi-block"><strong>Sem 3/6/8</strong><span>Internship built in</span></div>
+          <div class="kpi-block"><strong>₹60L</strong><span>Highest MBA/B.Tech package</span></div>
+          <div class="kpi-block"><strong>₹9L-₹10L</strong><span>Typical average package</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 9. RECRUITER LOGOS MARQUEE (White Band + 29 Real Logos) ===================== -->
+    <section class="recruiter-logos-section" id="recruiters-home">
+      <div class="marquee-wrap">
+        <div class="marquee-track" id="recruiterRow1"></div>
+        <div class="marquee-track marquee-track--reverse" id="recruiterRow2"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 10. PLACEMENT HIGHLIGHT CARDS (Overlapping #FFC800 Band) ===================== -->
+    <section class="placement-cards-section" id="placements">
+      <div class="container">
+        <div class="placements-grid card-row-offset" id="placementsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 11. PIERC INNOVATION & ENTREPRENEURSHIP ===================== -->
+    <section class="pierc-section" id="pierc">
+      <div class="container">
+        <div class="pierc-grid reveal">
+          <div>
+            <span class="eyebrow">Innovation &amp; entrepreneurship</span>
+            <h2 class="display-h2">PIERC: Where Students Don’t Just Graduate, <span class="gradient-text">They Build.</span></h2>
+            <p class="section-lead">
+              Parul Innovation &amp; Entrepreneurship Research Centre supports student founders from zero-to-one prototyping, IP protection, and angel connects to commercial launch.
+            </p>
+
+            <div class="pierc-stats">
+              <div class="pierc-stat">
+                <strong>340+</strong>
+                <span>Startups incubated through PIERC</span>
+              </div>
+              <div class="pierc-stat pierc-stat--dark">
+                <strong>1,600+</strong>
+                <span>Employment Generated Nationwide</span>
+              </div>
+              <div class="pierc-stat">
+                <strong>20 Cr+</strong>
+                <span>In seed funding deployed for student ventures</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pierc-showcase">
+            <img src="paruluniversity.ac.in-images/Background-1.png" alt="PIERC Vadodara Startup Studio and Startup Festival 6.0" />
+          </div>
+        </div>
+
+        <div class="section-head-row" style="margin-top:3rem;margin-bottom:1.25rem;">
+          <h3 class="sub-display-h3">Founders in residence:</h3>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="circle-nav-btn" data-scroll-target="foundersTrack" data-scroll-dir="-1" aria-label="Previous founders">←</button>
+            <button type="button" class="circle-nav-btn" data-scroll-target="foundersTrack" data-scroll-dir="1" aria-label="Next founders">→</button>
+          </div>
+        </div>
+        <div class="carousel-track" id="foundersTrack"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 12. PU MIRROR NEWSLETTER BANNER ===================== -->
+    <section class="pu-mirror-section" id="mirror">
+      <div class="bg-blue-mirror">
+        <div class="container mirror-grid reveal">
+          <div class="mirror-copy">
+            <span class="issue-badge">New Issue Out!</span>
+            <h2 class="mirror-title">PU Mirror</h2>
+            <p class="mirror-subtitle">The Stories Defining Parul University</p>
+
+            <div class="mirror-cats">
+              <div class="mirror-cat"><img src="paruluniversity.ac.in-images/trophy.svg" alt="" /><span>Achievements &amp; Rankings</span></div>
+              <div class="mirror-cat"><img src="paruluniversity.ac.in-images/rocket_launch.svg" alt="" /><span>Startups &amp; Innovation</span></div>
+              <div class="mirror-cat"><img src="paruluniversity.ac.in-images/language.svg" alt="" /><span>Global Collaborations</span></div>
+              <div class="mirror-cat"><img src="paruluniversity.ac.in-images/theater_comedy.svg" alt="" /><span>Festivals &amp; Campus Life</span></div>
+              <div class="mirror-cat"><img src="paruluniversity.ac.in-images/group.svg" alt="" /><span>Students &amp; Beyond</span></div>
+            </div>
+
+            <button type="button" class="btn btn-gold" id="openMirrorBtn">Unlock the full newsletter →</button>
+          </div>
+
+          <div class="mirror-visual">
+            <div class="mirror-page-badge">
+              <strong>8 PAGES</strong>
+              <span>of Stories, Impact &amp; Inspiration</span>
+            </div>
+            <img src="paruluniversity.ac.in-images/Group-1-1.svg" alt="PU Mirror newspaper spread preview" class="mirror-group-svg" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 13. RESEARCH THAT COMPOUNDS ===================== -->
+    <section class="research-section" id="research">
+      <div class="container research-container">
+        <div class="research-top-grid reveal">
+          <div>
+            <span class="eyebrow">Research That Compounds</span>
+            <h2 class="display-h2">11,000+ peer-reviewed papers · ₹25 Cr in grants · <span class="gradient-text">500 PhD scholars.</span></h2>
+            <p class="section-lead">Interdisciplinary centres tackling biomedical sensors, sustainable materials, clean energy, and indigenous defence engineering.</p>
+          </div>
+
+          <div class="research-stats-2x2">
+            <div class="r-stat"><strong class="gradient-text">3,500+</strong><span>Peer-reviewed publications - last 3 years</span></div>
+            <div class="r-stat"><strong class="gradient-text">40+</strong><span>International collaborative projects</span></div>
+            <div class="r-stat"><strong class="gradient-text">₹25 Cr+</strong><span>Active research grants</span></div>
+            <div class="r-stat"><strong class="gradient-text">500+</strong><span>PhD guides &amp; scholars enrolled</span></div>
+          </div>
+        </div>
+
+        <div class="research-paper-card" id="researchCarousel"></div>
+        <div class="dots-bar" id="researchDots"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 14. LIFE AT PU (3D Curved Arc Gallery + White Flagship Split Card) ===================== -->
+    <section class="life-section" id="life">
+      <div class="life-bg-rings" aria-hidden="true"></div>
+      <div class="container" style="position:relative;z-index:2;">
+        <div class="life-header reveal">
+          <p class="fyp-eyebrow">Life at PU</p>
+          <h2 class="display-h2 display-h2--light">A 250-acre campus city. <span style="color:var(--pu-gold);">Step inside.</span></h2>
+          <div class="campus-chips campus-chips--dark">
+            <span>44 Hostels</span>
+            <span>400+ specialised labs</span>
+            <span>750-bed teaching hospital</span>
+            <span>Watcher's park</span>
+            <span>Parul Utsav</span>
+          </div>
+        </div>
+
+        <!-- 3D Curved Theatre Arc Gallery -->
+        <div class="life-arc-gallery" id="lifeArcGallery" aria-label="Campus life photo gallery"></div>
+
+        <!-- White Split Flagship Events Showcase -->
+        <div class="life-flagship" id="lifeFlagship"></div>
+        <div class="life-events-bar" id="lifeEventsBar"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 15. GLOBAL AT PU (Left-Bleeding 892px Globe + 3 Frosted Badges) ===================== -->
+    <section class="global-section" id="global">
+      <div class="container global-grid">
+        <div class="globe-bleed-col">
+          <div class="globe-stage">
+            <img src="paruluniversity.ac.in-images/pu-gloabl-gif.gif" alt="Global presence of Parul University" class="globe-bleed-img" />
+            <div class="globe-stat-badge globe-stat-badge--1">
+              <strong>75+</strong><span>Countries represented</span>
+            </div>
+            <div class="globe-stat-badge globe-stat-badge--2">
+              <strong>40+</strong><span>Student exchange programs</span>
+            </div>
+            <div class="globe-stat-badge globe-stat-badge--3">
+              <strong>210+</strong><span>MoU partners globally</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="global-copy-col reveal">
+          <span class="eyebrow">Global at PU</span>
+          <h2 class="display-h2">A campus the world <span class="gradient-text">calls Home.</span></h2>
+          <p class="section-lead" style="font-size:1.1rem;">
+            Study alongside peers from 75+ nations, spend a semester abroad through 210+ global university partnerships, and access dedicated international student support.
+          </p>
+
+          <div class="global-btns">
+            <button type="button" class="btn btn-indigo" data-open-dialog="enquiryDialog">Choose your route</button>
+            <button type="button" class="btn btn-outline-indigo" data-open-dialog="enquiryDialog">International Admissions</button>
+          </div>
+
+          <div class="country-chips">
+            <span><img src="paruluniversity.ac.in-images/download-1.png" alt="Tanzania" />TANZANIA</span>
+            <span><img src="paruluniversity.ac.in-images/cb7e5c848317add94a847d00b9fc5d26d3541e21-scaled.jpg" alt="UAE" />UAE</span>
+            <span><img src="paruluniversity.ac.in-images/Zimbabwe_cfe6d59286f78a9c7a7e1603a46b2caaaaddcda0.webp" alt="Zimbabwe" />Zimbabwe</span>
+            <span><img src="paruluniversity.ac.in-images/Malawi_edb2f8dbfb7f1820b2fa01e29a26577c89b95f7d.webp" alt="Malawi" />Malawi</span>
+            <span><img src="paruluniversity.ac.in-images/Rwanda_1159db024d659f416f76602620239a6e2d361994.webp" alt="Rwanda" />Rwanda</span>
+            <span>And many more...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 16. SCHOLARSHIP TIERS ===================== -->
+    <section class="schol-section" id="scholarships">
+      <div class="container">
+        <div class="reveal" style="margin-bottom:2.4rem;">
+          <span class="eyebrow">Merit pays at Parul University</span>
+          <h2 class="display-h2">Three transparent <span class="gradient-text">scholarship tiers.</span></h2>
+        </div>
+
+        <div class="schol-grid">
+          <article class="schol-card reveal">
+            <strong class="gradient-text">100%</strong>
+            <h3>Full Tuition Fee Waiver</h3>
+            <p>For outstanding academic achievers scoring <strong>90% and above</strong> in qualifying board or national entrance exams.</p>
+            <ul>
+              <li>Covers 100% annual academic tuition</li>
+              <li>Renewable on maintaining semester CGPA</li>
+            </ul>
+          </article>
+          <article class="schol-card reveal">
+            <strong class="gradient-text">50%</strong>
+            <h3>Half Tuition Fee Waiver</h3>
+            <p>Merit scholarship supporting applicants scoring between <strong>75% and 90%</strong> across eligible UG &amp; PG programs.</p>
+            <ul>
+              <li>50% direct tuition reduction</li>
+              <li>Applicable across 21 faculties</li>
+            </ul>
+          </article>
+          <article class="schol-card reveal">
+            <strong class="gradient-text">Special</strong>
+            <h3>Sports · Innovation · Need-Based</h3>
+            <p>Dedicated fellowships for state/national athletes, student startup founders, defence wards, and cultural achievers.</p>
+            <ul>
+              <li>Custom tuition &amp; hostel waivers</li>
+              <li>Mentorship &amp; tournament travel support</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="schol-cta-banner reveal">
+          <div>
+            <h3>Your potential deserves support.</h3>
+            <p>Speak with a scholarship counselor to calculate your exact tuition waiver.</p>
+          </div>
+          <button type="button" class="btn btn-gold" data-open-dialog="enquiryDialog">Talk to a Counselor →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 17. LATEST FROM PU ===================== -->
+    <section class="section" id="latest">
+      <div class="container">
+        <div class="section-head-row reveal">
+          <div>
+            <span class="eyebrow">Latest from PU</span>
+            <h2 class="display-h2">News, events and <span class="gradient-text">live from campus.</span></h2>
+          </div>
+          <a href="#insights" class="btn btn-gold">All News →</a>
+        </div>
+
+        <div class="latest-grid">
+          <article class="latest-card reveal">
+            <div>
+              <span class="latest-meta">ACADEMICS · 22 December 2026</span>
+              <h3>Diploma in Civil Engineering After 10th: Lab-First Pathway to Core Infrastructure Careers</h3>
+              <p>How practical surveying studios, CAD workshops, and direct B.Tech lateral entry give 10th-pass learners a fast track.</p>
+            </div>
+            <button type="button" class="link-arrow link-arrow--gold" data-open-dialog="enquiryDialog">Read article →</button>
+          </article>
+
+          <article class="latest-card reveal">
+            <div>
+              <span class="latest-meta">ACADEMICS · 22 December 2026</span>
+              <h3>B.Tech Petroleum Engineering: Energy Transition, Simulation Labs &amp; Global Scope</h3>
+              <p>Faculty experts unpack how modern energy analytics and reservoir labs shape high-impact engineering graduates.</p>
+            </div>
+            <button type="button" class="link-arrow link-arrow--gold" data-open-dialog="enquiryDialog">Read article →</button>
+          </article>
+
+          <article class="latest-card latest-card--live reveal">
+            <div class="live-head">
+              <span class="latest-meta">LIVE FROM CAMPUS</span>
+              <h3>@paruluniversity</h3>
+            </div>
+            <div class="insta-grid">
+              <img src="paruluniversity.ac.in-images/pu-insta-5.jpg" alt="Hon'ble Justice address at PU" />
+              <img src="paruluniversity.ac.in-images/pu-insta-4.jpg" alt="Faculty of Law keynote at PU" />
+              <img src="paruluniversity.ac.in-images/pu-insta-7.jpg" alt="Student auditorium session" />
+              <img src="paruluniversity.ac.in-images/pu-insta-6.jpg" alt="GSIRF 4/5 Star Rating conference" />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 18. VOICES / TESTIMONIALS (928px Dark Split Cards + voices-research.svg) ===================== -->
+    <section class="voices-section" id="voices">
+      <div class="container">
+        <div class="voices-head-row reveal">
+          <div>
+            <span class="eyebrow">Voices</span>
+            <h2 class="display-h2">They Came for the Degree.<br /><span class="gradient-text">They Left With a Story.</span></h2>
+          </div>
+          <div class="voices-head-right">
+            <img src="paruluniversity.ac.in-images/voices-research.svg" alt="" class="voices-quote-watermark" aria-hidden="true" />
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="circle-nav-btn" data-scroll-target="voicesTrack" data-scroll-dir="-1" aria-label="Previous testimonial">←</button>
+              <button type="button" class="circle-nav-btn" data-scroll-target="voicesTrack" data-scroll-dir="1" aria-label="Next testimonial">→</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-track voices-track" id="voicesTrack"></div>
+        <div class="progress-controls">
+          <div class="progress-track"><div class="progress-fill" id="voicesProgress"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 19. ADMISSIONS ENQUIRY (Layered Navy / Yellow / White Split) ===================== -->
+    <section class="admissions-section" id="admissions">
+      <div class="container">
+        <div class="admissions-split-box reveal">
+          <div class="admissions-dark-left">
+            <span class="eyebrow eyebrow--light">August 2027 Admissions Are Now Open</span>
+            <h2 class="admissions-h2">Step Into What’s Next.</h2>
+            <p class="admissions-p">
+              Connect with a dedicated admissions counselor to review program eligibility, annual fees, hostel life, and scholarship tiers.
+            </p>
+
+            <ul class="admissions-checks">
+              <li><img src="paruluniversity.ac.in-images/Vector.svg" alt="" /><span>Instant program &amp; fee eligibility check</span></li>
+              <li><img src="paruluniversity.ac.in-images/Vector.svg" alt="" /><span>1-on-1 counselor callback within 24 hours</span></li>
+              <li><img src="paruluniversity.ac.in-images/Vector.svg" alt="" /><span>Merit scholarship assessment up to 100%</span></li>
+              <li><img src="paruluniversity.ac.in-images/Vector.svg" alt="" /><span>Guided campus &amp; laboratory visit scheduling</span></li>
+            </ul>
+
+            <div class="admissions-rating">
+              <img src="paruluniversity.ac.in-images/stars-5.png" alt="5 out of 5 stars" class="stars-img" />
+              <span><strong>4.7 / 5</strong> from 12,400+ applicants in 2027–28</span>
+            </div>
+          </div>
+
+          <div class="callback-card">
+            <h3>Get a personalised callback in 24 hours.</h3>
+            <p>Fill in your details — saved directly to our live SQLite admissions database.</p>
+
+            <form id="callbackForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="cbName">Name *</label>
+                  <input id="cbName" name="name" type="text" placeholder="Enter your full name" required />
+                </div>
+                <div class="form-group">
+                  <label for="cbPhone">Mobile Number *</label>
+                  <input id="cbPhone" name="phone" type="tel" placeholder="+91 98765 43210" required />
+                </div>
+                <div class="form-group form-group--full">
+                  <label for="cbEmail">Email *</label>
+                  <input id="cbEmail" name="email" type="email" placeholder="you@example.com" required />
+                </div>
+                <div class="form-group">
+                  <label for="cbQual">Highest Qualification</label>
+                  <select id="cbQual" name="qualification">
+                    <option>12th</option>
+                    <option>10th</option>
+                    <option>ITI</option>
+                    <option>Diploma</option>
+                    <option>Bachelor's</option>
+                    <option>Master's</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="cbPct">Percentage (%)</label>
+                  <input id="cbPct" name="percentage" type="number" min="0" max="100" placeholder="e.g. 82" />
+                </div>
+                <div class="form-group form-group--full">
+                  <label for="cbCity">Your City</label>
+                  <input id="cbCity" name="city" type="text" placeholder="Vadodara, Ahmedabad, Surat..." />
+                </div>
+                <div class="form-group form-group--full">
+                  <label for="cbMsg">How can we help? (optional)</label>
+                  <textarea id="cbMsg" name="message" rows="2" placeholder="Program, scholarship, or hostel query..."></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-gold" style="width:100%;margin-top:16px;">Get a Callback →</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="talk-banner reveal">
+          <div>
+            <h3>Prefer speaking directly with admissions?</h3>
+            <p>Toll-free counseling desk available Monday–Saturday · 9:00 AM to 7:00 PM IST</p>
+          </div>
+          <a href="tel:18001231104" class="btn btn-gold">Call 1800-123-1104</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 20. INSIGHT GUIDE FOR FUTURE STUDENTS ===================== -->
+    <section class="insights-section" id="insights">
+      <div class="container">
+        <div class="section-head-row reveal">
+          <div>
+            <h2 class="display-h2">Insight guide for <span class="gradient-text">future students</span></h2>
+            <p class="section-lead"> structured career guides, syllabus breakdowns, and campus event spotlights.</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button type="button" class="circle-nav-btn" data-scroll-target="blogTrack" data-scroll-dir="-1" aria-label="Previous guides">←</button>
+            <button type="button" class="circle-nav-btn" data-scroll-target="blogTrack" data-scroll-dir="1" aria-label="Next guides">→</button>
+            <a href="#programs" class="btn btn-purple">View All</a>
+          </div>
+        </div>
+
+        <div class="carousel-track blog-track" id="blogTrack"></div>
+        <div class="progress-controls">
+          <div class="progress-track"><div class="progress-fill" id="blogProgress"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 21. PRE-FOOTER APPLY AREA STRIP ===================== -->
+    <section class="apply-area" aria-label="Quick application banner">
+      <div class="container apply-area-inner">
+        <img src="paruluniversity.ac.in-images/apply-illustration-1.svg" alt="" width="40" height="39" />
+        <span>Admissions Open for Academic Session 2027–28 — Take Your Next Step Today</span>
+        <button type="button" class="apply-strip-link" data-open-dialog="enquiryDialog">
+          <span>Apply Now</span>
+          <img src="paruluniversity.ac.in-images/arrow-white.svg" alt="" width="7" height="18" />
+        </button>
+        <img src="paruluniversity.ac.in-images/apply-illustration-2.svg" alt="" width="40" height="39" />
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== 22. FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-head">
+        <h2>Choosing PU is Choosing More &amp; Choosing Right</h2>
+        <p>Learn more, grow faster, and discover your direction.</p>
+        <div class="footer-head-btns">
+          <a href="#programs" class="btn btn-gold">Find course</a>
+          <button type="button" class="btn btn-outline-white" data-open-dialog="enquiryDialog">Contact us</button>
+        </div>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#research">Research &amp; Development</a></li>
+            <li><a href="#outcomes">Placements</a></li>
+            <li><a href="#research">Journals</a></li>
+            <li><a href="#accreditation">IQAC</a></li>
+            <li><a href="#accreditation">National Institutional Ranking Framework</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#admissions">Connect PU</a></li>
+            <li><a href="#life">Student Services</a></li>
+            <li><a href="#mirror">PU Mirror</a></li>
+            <li><a href="#outcomes">Careers</a></li>
+            <li><a href="#admissions">Document Verification</a></li>
+            <li><a href="#research">PU Conferences</a></li>
+            <li><a href="#admissions">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Enroll</h4>
+          <ul>
+            <li><a href="#admissions">Apply now</a></li>
+            <li><a href="#programs">All Programs</a></li>
+            <li><a href="portal.html">Student Portal</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#top">Privacy Policy</a></li>
+            <li><a href="#top">Terms of use</a></li>
+            <li><a href="#top">Expression of Interest</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Regulatory</h4>
+          <ul>
+            <li><a href="#top">Grievance Redressal</a></li>
+            <li><a href="#top">Internal Complaints Committee</a></li>
+            <li><a href="#top">Common University Entrance Test</a></li>
+            <li><a href="#top">ABC Scheme</a></li>
+            <li><a href="#top">UGC Proforma / Mandatory Disclosure</a></li>
+            <li><a href="#top">Details of Anti Ragging Committee</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-col--right">
+          <h4>Subscribe to PU Mirror</h4>
+          <form class="subscribe-form" id="newsletterForm">
+            <input type="email" placeholder="Enter email address" aria-label="Email address" required />
+            <button type="submit" class="btn btn-purple btn-sm">Subscribe</button>
+          </form>
+
+          <div class="footer-campus-box">
+            <strong>Main Campus — Vadodara</strong>
+            <span>P.O. Limda, Tal. Waghodia, Vadodara – 391760, Gujarat, India</span>
+          </div>
+
+          <h4>Join us</h4>
+          <div class="social-row">
+            <a href="#top" class="social-btn" aria-label="LinkedIn"><img src="paruluniversity.ac.in-images/linkedin.svg" alt="LinkedIn" /></a>
+            <a href="#top" class="social-btn" aria-label="Facebook"><img src="paruluniversity.ac.in-images/facebook.svg" alt="Facebook" /></a>
+            <a href="#top" class="social-btn" aria-label="Instagram"><img src="paruluniversity.ac.in-images/instagram.svg" alt="Instagram" /></a>
+            <a href="#top" class="social-btn" aria-label="YouTube"><img src="paruluniversity.ac.in-images/youtube.svg" alt="YouTube" /></a>
+            <a href="#top" class="social-btn" aria-label="X"><img src="paruluniversity.ac.in-images/x.svg" alt="X" /></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="trust-badges">
+          <img src="paruluniversity.ac.in-images/PU_Logo_Smaller.png" alt="Parul University" class="footer-pu-logo" />
+          <img src="paruluniversity.ac.in-images/naac.png" alt="NAAC Grade A++" class="footer-naac-pill" />
+          <img src="paruluniversity.ac.in-images/footer-logo-3.svg" alt="NIRF" class="footer-nirf-svg" />
+          <img src="paruluniversity.ac.in-images/footer-logo-4.svg" alt="QS World University Rankings" class="footer-qs-svg" />
+        </div>
+        <span class="footer-copy">
+          <img src="paruluniversity.ac.in-images/copyright.svg" alt="©" width="12" height="12" />
+          Paruluniversity 2026
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== FLOATING WIDGETS ===================== -->
+  <button type="button" class="enquire-edge-tab" data-open-dialog="enquiryDialog">Enquire Now</button>
+
+  <div class="coach-widget" id="coachWidget">
+    <div class="coach-bubble" id="coachBubble">
+      <button type="button" id="dismissCoachBubble" aria-label="Dismiss tip">✕</button>
+      Need guidance? Your PU coach is here! ⚡
+    </div>
+    <button type="button" class="coach-fab" data-open-dialog="coachDialog" aria-label="Open PU Coach assistant">
+      <img src="paruluniversity.ac.in-images/frame3.webp" alt="PU Coach" />
+    </button>
+  </div>
+
+  <div class="mobile-sticky-bar">
+    <a href="tel:18001231104" class="btn btn-outline-white btn-sm">Call Helpline</a>
+    <button type="button" class="btn btn-gold btn-sm" data-open-dialog="enquiryDialog">Enquire Now</button>
+  </div>
+
+  <!-- ===================== MODALS (<dialog>) ===================== -->
+  <dialog class="pu-dialog" id="enquiryDialog">
+    <div class="dialog-head">
+      <h3>Quick Admissions Enquiry</h3>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Close">✕</button>
+    </div>
+    <div class="dialog-body">
+      <p id="enquiryContext" style="margin:0 0 14px;font-size:0.9rem;color:var(--pu-muted);">Share your details and an admissions counselor will reach out within 24 hours.</p>
+      <form id="modalEnquiryForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="mName">Full Name *</label>
+            <input id="mName" type="text" required placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label for="mPhone">Phone *</label>
+            <input id="mPhone" type="tel" required placeholder="+91 ..." />
+          </div>
+          <div class="form-group form-group--full">
+            <label for="mProgram">Interested Program</label>
+            <select id="mProgram"></select>
+          </div>
+          <div class="form-group form-group--full">
+            <label for="mEmail">Email *</label>
+            <input id="mEmail" type="email" required placeholder="you@example.com" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;margin-top:16px;">Submit Enquiry</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="pu-dialog" id="loginDialog">
+    <div class="dialog-head">
+      <h3>Student &amp; Admin Portal Login</h3>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Close">✕</button>
+    </div>
+    <div class="dialog-body">
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab is-active" data-auth-tab="login">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-tab="register">Register Student</button>
+      </div>
+
+      <form id="loginForm" style="display:grid;gap:12px;">
+        <div class="form-group">
+          <label for="loginId">Enrollment Number / Email</label>
+          <input id="loginId" type="text" required placeholder="240303105001 or admin@parul.edu" />
+        </div>
+        <div class="form-group">
+          <label for="loginPass">Password</label>
+          <input id="loginPass" type="password" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-indigo">Sign In</button>
+        <p class="auth-demo-hint">
+          Demo Student: <code>240303105001</code> / <code>Student@123</code><br />
+          Demo Admin: <code>admin@parul.edu</code> / <code>Admin@123</code>
+        </p>
+      </form>
+
+      <form id="registerForm" style="display:none;gap:12px;">
+        <div class="form-group">
+          <label for="regName">Full Name *</label>
+          <input id="regName" type="text" required placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email *</label>
+          <input id="regEmail" type="email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="regProgram">Preferred Program</label>
+          <input id="regProgram" type="text" placeholder="e.g. B.Tech CSE" value="B.Tech CSE" />
+        </div>
+        <div class="form-group">
+          <label for="regPass">Password (min 6 chars) *</label>
+          <input id="regPass" type="password" minlength="6" required placeholder="Create password" />
+        </div>
+        <button type="submit" class="btn btn-gold">Create Student Account</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="pu-dialog" id="videoDialog">
+    <div class="dialog-head">
+      <h3>Explore Parul University — Campus Film</h3>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Close">✕</button>
+    </div>
+    <div class="dialog-body">
+      <img src="paruluniversity.ac.in-images/parulUniversity.jpg" alt="Campus life highlight" style="width:100%;border-radius:14px;margin-bottom:14px;" />
+      <p style="margin:0 0 14px;color:var(--pu-muted);font-size:0.92rem;">Previewing the official campus showcase poster. Connect any MP4/YouTube stream here if desired.</p>
+      <button type="button" class="btn btn-gold" data-close-dialog>Close Preview</button>
+    </div>
+  </dialog>
+
+  <dialog class="pu-dialog" id="coachDialog">
+    <div class="dialog-head">
+      <h3>⚡ PU Coach — Virtual Admissions Guide</h3>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Close">✕</button>
+    </div>
+    <div class="dialog-body">
+      <div class="chat-log" id="chatLog">
+        <div class="chat-msg chat-msg--bot">Hi! I'm your PU Coach connected to the live database. Ask me about programs, fees, scholarships, or placements!</div>
+      </div>
+      <div class="chat-quick-chips">
+        <button type="button" data-chat-q="Top placements?">Top placements?</button>
+        <button type="button" data-chat-q="Scholarships available?">Scholarships?</button>
+        <button type="button" data-chat-q="B.Tech fees?">B.Tech fees?</button>
+        <button type="button" data-chat-q="Campus size?">Campus size?</button>
+      </div>
+      <form id="chatForm" style="display:flex;gap:8px;">
+        <input id="chatInput" type="text" placeholder="Type your question..." style="flex:1;border:1.5px solid var(--pu-border);border-radius:999px;padding:9px 14px;" required />
+        <button type="submit" class="btn btn-indigo btn-sm">Send</button>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="data.js?v=4"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>
